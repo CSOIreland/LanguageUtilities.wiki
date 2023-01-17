@@ -25,7 +25,7 @@ Provided the file types exist and you have configured them in App.config, you ma
 # Example 
 In this example, we intend using synonyms based on nouns, verbs and adjectives but on on adverbs. Therefore our App.config will show the full path to the noun, verb and adj files:
 
-`
+```
 <configuration>
   <appSettings>
     <add key ="inputNounFile" value="D:\Wordnet\english-wordnet-2021\dict\data.noun"/>
@@ -37,4 +37,36 @@ In this example, we intend using synonyms based on nouns, verbs and adjectives b
     <add key ="outputSynonymJsonFile" value ="D:\Wordnet\english-wordnet-2021\dict\synonym.json"/>
   </appSettings>
 </configuration>
-`
+```
+
+To create the synonyms based on this configuration we need to write the following code in Program.cs
+```csharp
+using System.Configuration;
+using WordnetSynonymExtractor;
+string _outputFileName;
+
+Console.WriteLine("Extracting...");
+Extractor ex = new Extractor();
+//Get the output filename and initiate it
+_outputFileName= ConfigurationManager.AppSettings["outputSynonymJsonFile"] ?? "";
+Extractor.InitiateOutputFile(_outputFileName);
+
+//Extract the nouns
+ex.ExtractWords(ConfigurationManager.AppSettings["outputSynonymJsonFile"] ?? "", ConfigurationManager.AppSettings["inputNounFile"] ?? "", ConfigurationManager.AppSettings["inputNounIndexFile"] ?? "",'n');
+
+//Extract the verbs
+ex.ExtractWords(ConfigurationManager.AppSettings["outputSynonymJsonFile"] ?? "", ConfigurationManager.AppSettings["inputVerbFile"] ?? "", ConfigurationManager.AppSettings["inputVerbIndexFile"] ?? "", 'v');
+
+//Extract the adjectives
+ex.ExtractWords(ConfigurationManager.AppSettings["outputSynonymJsonFile"] ?? "", ConfigurationManager.AppSettings["inputAdjectiveFile"] ?? "", ConfigurationManager.AppSettings["inputAdjectiveIndexFile"] ?? "", 'a');
+
+//Summarise and terminate
+Console.WriteLine("Words found: " + ex.lemmaCount + " , Matches found: " + ex.matchCount);
+
+Extractor.TerminateOutputFile(_outputFileName);
+
+Console.WriteLine("Finished - press any key to end");
+Console.ReadLine();
+```
+# Running the application
+Provided the configuration is correct, running the application will result in a json file of synonyms being created based on this data.

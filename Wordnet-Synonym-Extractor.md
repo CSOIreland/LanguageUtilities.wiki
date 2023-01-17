@@ -14,3 +14,27 @@ The Wordnet Synonym Extractor is a C# .Net 6 application that creates a synonym 
 * Adverbs
 
 # Configuration
+You must, at minimum, provide the following configuration:
+
+* outputSynonymJsonFile. This gives the full path and name of the output json file
+
+You must provide at least one wordnet file. For the provision of synonyms, a type of word (e.g. noun, verb etc) is defined by two files i.e. data.[wordType] and index.[wordType], e.g. data.noun and index.noun. You must define a data and index file for each word type you intend using.
+
+Provided the file types exist and you have configured them in App.config, you may call them in Program.cs.
+
+# Example 
+In this example, we intend using synonyms based on nouns, verbs and adjectives but on on adverbs. Therefore our App.config will show the full path to the noun, verb and adj files:
+
+`
+<configuration>
+  <appSettings>
+    <add key ="inputNounFile" value="D:\Wordnet\english-wordnet-2021\dict\data.noun"/>
+    <add key ="inputNounIndexFile" value ="D:\Wordnet\english-wordnet-2021\dict\index.noun"/>
+    <add key ="inputVerbFile" value="D:\Wordnet\english-wordnet-2021\dict\data.verb"/>
+    <add key ="inputVerbIndexFile" value ="D:\Wordnet\english-wordnet-2021\dict\index.verb"/>
+    <add key ="inputAdjectiveFile" value="D:\Wordnet\english-wordnet-2021\dict\data.adj"/>
+    <add key ="inputAdjectiveIndexFile" value ="D:\Wordnet\english-wordnet-2021\dict\index.adj"/>
+    <add key ="outputSynonymJsonFile" value ="D:\Wordnet\english-wordnet-2021\dict\synonym.json"/>
+  </appSettings>
+</configuration>
+`
